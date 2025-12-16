@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Product Card</title>
+    
+    <!-- ==================== FAVICON ==================== -->
+    <!-- Shopping cart emoji as favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+    
+    <style>
+        /* ==================== GLOBAL RESET & BASE STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* ==================== PRODUCT CARD CONTAINER ==================== */
+        .product-card {
+            background: #ffffff;
+            max-width: 380px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Card hover effect for premium feel */
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ==================== IMAGE SECTION ==================== */
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Image zoom on card hover */
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        /* Premium badge overlay */
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        /* ==================== CONTENT SECTION ==================== */
+        .product-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-grow: 1;
+        }
+
+        /* Product category tag */
+        .product-category {
+            color: #667eea;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Product title */
+        .product-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        /* Product description */
+        .product-description {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        /* ==================== RATING SECTION ==================== */
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        /* ==================== PRICE & ACTION SECTION ==================== */
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Price styling */
+        .price-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .original-price {
+            color: #9ca3af;
+            font-size: 14px;
+            text-decoration: line-through;
+        }
+
+        .current-price {
+            font-size: 28px;
+            font-weight: 800;
+            color: #667eea;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .currency {
+            font-size: 18px;
+        }
+
+        /* ==================== ADD TO CART BUTTON ==================== */
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Button hover effect */
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Button active state */
+        .add-to-cart-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Button added state */
+        .add-to-cart-btn.added {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Button ripple effect */
+        .add-to-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .add-to-cart-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        /* Tablet and below */
+        @media (max-width: 768px) {
+            .product-card {
+                max-width: 100%;
+            }
+
+            .product-image-wrapper {
+                height: 280px;
+            }
+
+            .product-title {
+                font-size: 22px;
+            }
+
+            .current-price {
+                font-size: 26px;
+            }
+        }
+
+        /* Mobile devices */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .product-card {
+                border-radius: 16px;
+            }
+
+            .product-image-wrapper {
+                height: 240px;
+            }
+
+            .product-content {
+                padding: 20px;
+                gap: 12px;
+            }
+
+            .product-title {
+                font-size: 20px;
+            }
+
+            .product-description {
+                font-size: 13px;
+            }
+
+            .current-price {
+                font-size: 24px;
+            }
+
+            /* Stack price and button vertically on very small screens */
+            .product-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .add-to-cart-btn {
+                width: 100%;
+                padding: 16px;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 360px) {
+            .product-image-wrapper {
+                height: 200px;
+            }
+
+            .product-title {
+                font-size: 18px;
+            }
+
+            .badge {
+                font-size: 11px;
+                padding: 5px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== MAIN PRODUCT CARD ==================== -->
+    <article class="product-card">
+        <!-- Image Section with Badge -->
+        <div class="product-image-wrapper">
+            <!-- Premium product badge -->
+            <span class="badge">New Arrival</span>
+            <!-- Product image - High quality professional product photo -->
+            <img 
+                src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800&q=80" 
+                alt="Premium Smart Watch"
+                class="product-image"
+            >
+        </div>
+
+        <!-- Content Section -->
+        <div class="product-content">
+            <!-- Product category -->
+            <span class="product-category">Wearable Technology</span>
+
+            <!-- Product title -->
+            <h2 class="product-title">Premium Smart Watch Pro</h2>
+
+            <!-- Product description -->
+            <p class="product-description">
+                Track your fitness goals with advanced health monitoring, GPS tracking, water resistance, and 7-day battery life in a sleek design.
+            </p>
+
+            <!-- Rating section -->
+            <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(2,847 reviews)</span>
+            </div>
+
+            <!-- Price and Action section -->
+            <div class="product-footer">
+                <!-- Price information -->
+                <div class="price-wrapper">
+                    <span class="original-price">$399.99</span>
+                    <div class="current-price">
+                        <span class="currency">$</span>
+                        <span>279.99</span>
+                    </div>
+                </div>
+
+                <!-- Add to cart button -->
+                <button class="add-to-cart-btn" id="addToCartBtn">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </article>
+
+    <!-- ==================== JAVASCRIPT FUNCTIONALITY ==================== -->
+    <script>
+        // Get the add to cart button element
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        
+        // Track if item is already added to cart
+        let isAdded = false;
+
+        // Add click event listener to the button
+        addToCartBtn.addEventListener('click', function() {
+            // Toggle between "Add to Cart" and "Added!" states
+            if (!isAdded) {
+                // Change button text to "Added!"
+                this.textContent = 'Added!';
+                
+                // Add the 'added' class for styling change
+                this.classList.add('added');
+                
+                // Log success message to console
+                console.log('✅ Product successfully added to cart!');
+                console.log('Product: Premium Smart Watch Pro');
+                console.log('Price: $279.99');
+                console.log('Time:', new Date().toLocaleString());
+                
+                // Update state
+                isAdded = true;
+
+                // Optional: Reset button after 2 seconds
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.classList.remove('added');
+                    isAdded = false;
+                    console.log('🔄 Cart button reset');
+                }, 2000);
+                
+            } else {
+                // If already added, change back to "Add to Cart"
+                this.textContent = 'Add to Cart';
+                this.classList.remove('added');
+                console.log('🗑️ Product removed from cart');
+                isAdded = false;
+            }
+        });
+
+        // Optional: Add keyboard accessibility
+        addToCartBtn.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+
+        // Log when page loads
+        console.log('🛍️ E-commerce Product Card Loaded Successfully!');
+    </script>
+</body>
+</html>
